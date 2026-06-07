@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>[Project Name] — Restaurant Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════ TOKENS — LIGHT (default) ══════════════ */
+:root{
+  --bg:#EEF3F8;
+  --bg-2:#E4EDF5;
+  --surface:rgba(255,255,255,0.94);
+  --surface-2:rgba(255,255,255,0.80);
+  --bar:linear-gradient(135deg,#0E3A6A 0%,#1A5FAF 100%);
+  --bar-2:linear-gradient(135deg,#1A4E80,#2E7EC0);
+  --purple:#1A5FAF;
+  --purple-d:#071E3D;
+  --purple-l:rgba(26,95,175,0.14);
+  --pink:#2E7EC0;
+  --pink-l:rgba(46,126,192,0.10);
+  --yellow:#F5C842;
+  --mint:#38B28A;
+  --border:#1A5FAF;
+  --border-l:rgba(255,255,255,0.8);
+  --text:#071E3D;
+  --text-2:#0E3A6A;
+  --text-m:#4A7A9F;
+  --shadow:5px 5px 0px rgba(7,30,61,0.18);
+  --shadow-h:7px 7px 0px rgba(7,30,61,0.28);
+  --grid-line:rgba(26,95,175,0.08);
+  --heart-col:rgba(46,126,192,0.15);
+  --nav-bg:linear-gradient(135deg,#071E3D,#0E3A6A);
+  --nav-border:rgba(255,255,255,0.15);
+  --nav-shadow:0 4px 16px rgba(7,30,61,0.4);
+  --r:14px;--r-sm:8px;--r-pill:999px;
+  --t:all 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ══════════════ TOKENS — DARK ══════════════ */
+[data-theme="dark"]{
+  --bg:#071E3D;
+  --bg-2:#0D2E55;
+  --surface:rgba(255,255,255,0.10);
+  --surface-2:rgba(255,255,255,0.07);
+  --bar:linear-gradient(135deg,#0E3A6A 0%,#1A5FAF 100%);
+  --bar-2:linear-gradient(135deg,#1A4E80,#2E7EC0);
+  --purple:#60B8F8;
+  --purple-d:#FFFFFF;
+  --purple-l:rgba(96,184,248,0.18);
+  --pink:#90CEFF;
+  --pink-l:rgba(144,206,255,0.12);
+  --yellow:#F5C842;
+  --mint:#38B28A;
+  --border:#2060A0;
+  --border-l:rgba(96,184,248,0.28);
+  --text:#FFFFFF;
+  --text-2:#D0E8FF;
+  --text-m:#90B8D8;
+  --shadow:5px 5px 0px rgba(0,0,0,0.60);
+  --shadow-h:7px 7px 0px rgba(0,0,0,0.70);
+  --grid-line:rgba(74,168,232,0.09);
+  --heart-col:rgba(74,168,232,0.12);
+  --nav-bg:linear-gradient(135deg,#040F20,#071E3D);
+  --nav-border:rgba(74,168,232,0.20);
+  --nav-shadow:0 4px 16px rgba(0,0,0,0.6);
+}
+
+/* ══════════════ RESET ══════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',sans-serif;
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  transition:background-color .4s ease,color .4s ease;
+  background-size:28px 28px;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:var(--purple);text-decoration:none}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--purple-l);border-radius:99px}
+
+
+/* ══════════════ UTILITY ══════════════ */
+.container{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.section{padding:40px 0}
+
+/* Window Card */
+.win{
+  background:var(--surface-2);
+  border:2.5px solid var(--border);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:var(--t);
+}
+.win:hover{box-shadow:var(--shadow-h);transform:translateY(-3px)}
+
+.win-bar{
+  background:var(--bar);
+  padding:8px 14px;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:2px solid rgba(255,255,255,0.25);
+}
+.win-dots{display:flex;gap:5px}
+.win-dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.3)}
+.win-dots span:nth-child(1){background:#FF7B7B}
+.win-dots span:nth-child(2){background:#FFDA6A}
+.win-dots span:nth-child(3){background:#82E0A0}
+.win-label{
+  font-family:'VT323',monospace;
+  font-size:15px;letter-spacing:1.5px;
+  color:rgba(255,255,255,0.92);
+  flex:1;text-align:center;
+}
+.win-heart{font-size:13px;color:var(--pink);opacity:.9}
+.win-body{padding:22px}
+
+/* Pill badges */
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 12px;border-radius:var(--r-pill);
+  font-size:11px;font-weight:800;border:2px solid;
+}
+.tag-purple{background:rgba(128,112,192,0.12);color:var(--purple);border-color:var(--purple-l)}
+.tag-pink  {background:var(--pink-l);color:#C0608A;border-color:rgba(240,160,190,0.4)}
+.tag-yellow{background:rgba(248,216,120,0.18);color:#A08020;border-color:rgba(248,216,120,0.5)}
+.tag-mint  {background:rgba(144,216,168,0.15);color:#3D9060;border-color:rgba(144,216,168,0.5)}
+
+/* Section heading */
+.sec-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:20px;
+}
+.sec-num{
+  font-family:'VT323',monospace;
+  font-size:13px;letter-spacing:1px;
+  color:var(--text-m);
+  background:rgba(144,128,200,0.12);
+  border:1.5px solid var(--purple-l);
+  border-radius:6px;padding:2px 8px;
+}
+.sec-title{
+  font-family:'VT323',monospace;
+  font-size:20px;letter-spacing:2px;
+  color:var(--purple-d);
+}
+.sec-deco{color:var(--pink);font-size:16px}
+
+/* ══════════════ NAV ══════════════ */
+#topnav{
+  position:sticky;top:0;z-index:100;
+  background:var(--nav-bg);
+  border-bottom:2.5px solid var(--nav-border);
+  box-shadow:var(--nav-shadow);
+  transition:background .4s ease;
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;
+  padding:0 24px;overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-link{
+  flex-shrink:0;
+  font-family:'VT323',monospace;
+  font-size:15px;letter-spacing:1px;
+  color:rgba(255,255,255,0.75);
+  padding:12px 14px;
+  border-bottom:3px solid transparent;
+  transition:var(--t);white-space:nowrap;
+}
+.nav-link:hover{color:#fff;border-color:var(--pink);background:rgba(255,255,255,0.1);text-decoration:none}
+
+/* ══════════════ HERO ══════════════ */
+#hero{background:transparent;padding:32px 0 28px}
+.hero-win{
+  background:linear-gradient(160deg,rgba(255,255,255,0.88),rgba(240,234,255,0.88));
+  border:2.5px solid var(--border);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero-bar{
+  background:var(--bar);
+  padding:9px 16px;
+  display:flex;align-items:center;gap:10px;
+  border-bottom:2px solid rgba(255,255,255,0.25);
+}
+.hero-bar-title{
+  font-family:'VT323',monospace;
+  font-size:16px;letter-spacing:2px;
+  color:rgba(255,255,255,0.95);flex:1;text-align:center;
+}
+.hero-content{
+  padding:28px 32px 24px;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+}
+.hero-left{flex:1}
+.hero-title{
+  font-size:clamp(26px,3vw,38px);
+  font-weight:900;color:var(--purple-d);
+  letter-spacing:-0.5px;line-height:1.15;
+  margin-bottom:8px;
+}
+.hero-sub{
+  font-size:13px;color:var(--text-2);
+  line-height:1.7;max-width:580px;margin-bottom:18px;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 14px;border-radius:var(--r-pill);
+  font-size:11px;font-weight:700;
+  background:rgba(255,255,255,0.8);
+  border:2px solid var(--purple-l);
+  color:var(--text-2);
+  box-shadow:2px 2px 0px rgba(144,128,200,0.25);
+}
+.hero-right{
+  flex-shrink:0;display:flex;flex-direction:column;gap:8px;align-items:flex-end;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 16px;border-radius:var(--r-pill);
+  font-size:11px;font-weight:700;
+  background:var(--pink-l);
+  border:2px solid rgba(240,160,190,0.45);
+  color:#C0608A;
+  box-shadow:2px 2px 0px rgba(200,100,150,0.2);
+}
+
+/* ══════════════ OBJECTIVE ══════════════ */
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.obj-win .win-body{padding:20px}
+.obj-icon{
+  width:42px;height:42px;border-radius:var(--r-sm);
+  background:var(--pink-l);border:2px solid rgba(240,160,190,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:12px;
+}
+.obj-win h3{font-size:14px;font-weight:800;color:var(--purple-d);margin-bottom:6px}
+.obj-win p {font-size:12px;color:var(--text-m);line-height:1.7}
+.q-win{border:2.5px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.q-win-bar{background:var(--bar-2);padding:7px 14px;display:flex;align-items:center;gap:10px;border-bottom:2px solid rgba(255,255,255,0.25)}
+.q-win-title{font-family:'VT323',monospace;font-size:14px;color:rgba(255,255,255,0.9);letter-spacing:1px;flex:1;text-align:center}
+.q-body{padding:18px;background:rgba(255,255,255,0.75);display:flex;flex-direction:column;gap:8px}
+.q-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 14px;border-radius:var(--r-sm);
+  background:rgba(255,255,255,0.8);
+  border:2px solid var(--purple-l);
+  font-size:12px;color:var(--text-2);
+  transition:var(--t);
+}
+.q-item:hover{background:var(--pink-l);border-color:rgba(240,160,190,0.4)}
+.q-num{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:var(--pink-l);color:#C0608A;
+  border:2px solid rgba(240,160,190,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;
+}
+
+/* ══════════════ WORKFLOW ══════════════ */
+.wf-track{
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  padding:4px 0 8px;gap:0;
+}
+.wf-track::-webkit-scrollbar{display:none}
+.wf-step{flex:1 0 130px;display:flex;flex-direction:column;align-items:center;position:relative}
+.wf-step::after{
+  content:'›';position:absolute;right:-2px;top:26px;
+  font-size:22px;color:var(--pink);z-index:2;font-weight:700;
+}
+.wf-step:last-child::after{display:none}
+.wf-dot{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,0.9);
+  border:2.5px solid var(--border);
+  box-shadow:3px 3px 0px rgba(144,128,200,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:12px;
+  position:relative;z-index:1;transition:var(--t);
+}
+.wf-step:hover .wf-dot{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:4px 6px 0px rgba(144,128,200,0.45);
+  border-color:var(--pink);
+}
+.wf-num{
+  position:absolute;top:-5px;right:-5px;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--pink);color:#fff;
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #fff;box-shadow:2px 2px 0px rgba(200,100,150,0.4);
+}
+.wf-title{font-size:12px;font-weight:800;text-align:center;color:var(--purple-d);margin-bottom:4px}
+.wf-desc{font-size:10px;color:var(--text-m);text-align:center;padding:0 8px;line-height:1.5}
+
+/* ══════════════ TOOLS ══════════════ */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tool-chip{
+  background:rgba(255,255,255,0.82);
+  border:2.5px solid var(--purple-l);
+  border-radius:var(--r);
+  padding:20px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  box-shadow:3px 3px 0px rgba(144,128,200,0.3);
+  transition:var(--t);cursor:default;
+}
+.tool-chip:hover{
+  transform:translateY(-5px);
+  box-shadow:4px 7px 0px rgba(144,128,200,0.4);
+  border-color:var(--pink);background:var(--pink-l);
+}
+.tool-icon{font-size:28px}
+.tool-name{font-size:11px;font-weight:800;text-align:center;color:var(--purple-d)}
+.tool-role{font-size:9px;color:var(--text-m);text-align:center}
+
+/* ══════════════ SOURCES ══════════════ */
+.src-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.src-card{
+  background:rgba(255,255,255,0.82);
+  border:2.5px solid var(--purple-l);
+  border-radius:var(--r);
+  padding:22px 24px;
+  display:flex;align-items:flex-start;gap:16px;
+  box-shadow:3px 3px 0px rgba(144,128,200,0.3);
+  transition:var(--t);
+}
+.src-card:hover{transform:translateY(-4px);box-shadow:4px 6px 0px rgba(144,128,200,0.4);border-color:var(--pink)}
+.src-ico{
+  width:42px;height:42px;border-radius:var(--r-sm);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  border:2px solid rgba(240,160,190,0.35);
+}
+.src-ico-a{background:var(--pink-l)}
+.src-ico-b{background:rgba(144,216,168,0.15);border-color:rgba(144,216,168,0.4)}
+.src-info h3{font-size:13px;font-weight:800;color:var(--purple-d);margin-bottom:4px}
+.src-info p{font-size:11px;color:var(--text-m);line-height:1.6;margin-bottom:8px}
+.src-link{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-weight:700;color:#C0608A;
+  background:var(--pink-l);border:1.5px solid rgba(240,160,190,0.4);
+  border-radius:var(--r-pill);padding:3px 10px;transition:var(--t);
+}
+.src-link:hover{background:rgba(240,160,190,0.3);text-decoration:none}
+
+/* ══════════════ ACCORDION ══════════════ */
+.acc-wrap{border-radius:var(--r);overflow:hidden;border:2.5px solid var(--border);box-shadow:var(--shadow)}
+.acc-total{
+  display:flex;align-items:center;gap:12px;padding:13px 20px;
+  background:rgba(255,255,255,0.9);border-bottom:2px solid var(--purple-l);
+}
+.acc-total-label{font-family:'VT323',monospace;font-size:14px;color:var(--text-2);white-space:nowrap}
+.acc-total-bar{flex:1;height:4px;background:var(--purple-l);border-radius:99px;overflow:hidden}
+.acc-total-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:99px}
+.acc-total-pts{font-family:'VT323',monospace;font-size:18px;color:var(--purple);white-space:nowrap}
+.acc-item{background:rgba(255,255,255,0.75);border-bottom:1.5px solid var(--purple-l);transition:var(--t)}
+.acc-item:last-child{border-bottom:none}
+.acc-item:hover,.acc-item.acc-open{background:rgba(255,255,255,0.95)}
+.acc-trigger{
+  width:100%;background:none;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 20px;gap:12px;color:var(--text);
+  font-family:'Nunito',sans-serif;
+}
+.acc-trigger-left{display:flex;align-items:center;gap:10px}
+.acc-trigger-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.acc-num{
+  font-family:'VT323',monospace;font-size:12px;
+  color:var(--text-m);width:20px;flex-shrink:0;
+}
+.acc-name{font-size:12px;font-weight:800;color:var(--purple-d);text-align:left}
+.acc-sub-th{font-size:10px;color:var(--text-m);text-align:left;margin-top:1px}
+.acc-bar-mini{width:60px;height:3px;background:var(--purple-l);border-radius:99px;overflow:hidden}
+.acc-bar-mini-fill{height:100%;border-radius:99px;background:var(--purple-l);transition:background .3s}
+.acc-item.acc-open .acc-bar-mini-fill,.acc-item:hover .acc-bar-mini-fill{background:linear-gradient(90deg,var(--pink),var(--purple))}
+.acc-pts{font-family:'VT323',monospace;font-size:15px;color:var(--text-m);min-width:42px;text-align:right;transition:var(--t)}
+.acc-item.acc-open .acc-pts,.acc-item:hover .acc-pts{color:var(--purple)}
+.acc-chevron{font-size:17px;color:var(--text-m);display:inline-block;transition:var(--t)}
+.acc-item.acc-open .acc-chevron{transform:rotate(90deg);color:var(--pink)}
+.acc-body{overflow:hidden;max-height:0;padding:0 20px 0 50px;transition:max-height .3s ease,padding .3s ease}
+.acc-item.acc-open .acc-body{max-height:160px;padding:0 20px 14px 50px}
+.acc-desc{font-size:11px;color:var(--text-m);line-height:1.7;margin-bottom:8px}
+.acc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.acc-tag{
+  font-size:9px;font-weight:700;padding:2px 9px;
+  border-radius:var(--r-pill);
+  background:var(--pink-l);color:#C0608A;
+  border:1.5px solid rgba(240,160,190,0.4);
+}
+
+/* ══════════════ TOP 3 ══════════════ */
+.t3-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.t3-card{
+  background:rgba(255,255,255,0.82);
+  border:2.5px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow);
+  transition:var(--t);
+  position:relative;
+}
+.t3-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-h)}
+.t3-gold  {border-color:rgba(248,180,60,0.6)}
+.t3-silver{border-color:rgba(144,128,192,0.6)}
+.t3-bronze{border-color:rgba(200,160,220,0.6)}
+.t3-gold:hover  {box-shadow:6px 8px 0px rgba(200,140,40,0.4)}
+.t3-silver:hover{box-shadow:6px 8px 0px rgba(80,60,140,0.4)}
+.t3-bronze:hover{box-shadow:6px 8px 0px rgba(160,120,200,0.4)}
+
+.t3-bar{padding:8px 14px;display:flex;align-items:center;gap:9px;border-bottom:2px solid rgba(255,255,255,0.3)}
+.t3-gold   .t3-bar{background:linear-gradient(135deg,#C8900A,#E8B840)}
+.t3-silver .t3-bar{background:var(--bar)}
+.t3-bronze .t3-bar{background:linear-gradient(135deg,#9070B0,#C0A0D8)}
+.t3-bar-label{font-family:'VT323',monospace;font-size:14px;color:rgba(255,255,255,0.95);flex:1;text-align:center;letter-spacing:1px}
+
+.t3-header{padding:18px 18px 0}
+.t3-medal{font-size:30px;display:block;margin-bottom:10px}
+.t3-ghost{display:none}
+.t3-gold   .t3-ghost{color:#C8900A}
+.t3-silver .t3-ghost{color:var(--purple)}
+.t3-bronze .t3-ghost{color:#9070B0}
+.t3-name{font-size:15px;font-weight:900;color:var(--purple-d);margin-bottom:3px;line-height:1.25}
+.t3-type{font-size:10px;color:var(--text-m);margin-bottom:12px}
+.t3-score-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.t3-score-num{font-size:28px;font-weight:900;line-height:1}
+.t3-gold   .t3-score-num{color:#C8900A}
+.t3-silver .t3-score-num{color:var(--purple)}
+.t3-bronze .t3-score-num{color:#9070B0}
+.t3-score-meta{font-size:9px;font-weight:700;color:var(--text-m);line-height:1.4}
+
+.t3-body{padding:0 18px 18px;flex:1;display:flex;flex-direction:column;gap:12px}
+.t3-minis{display:flex;gap:7px}
+.t3-mini{
+  flex:1;background:rgba(255,255,255,0.8);
+  border:2px solid var(--purple-l);border-radius:var(--r-sm);
+  padding:7px 5px;text-align:center;
+}
+.t3-mini-val{font-size:14px;font-weight:900;color:var(--purple-d)}
+.t3-mini-lbl{font-size:8px;color:var(--text-m);font-weight:700;margin-top:1px}
+.t3-hl h4{font-size:8px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text-m);margin-bottom:7px}
+.t3-hl-item{
+  display:flex;align-items:flex-start;gap:6px;
+  font-size:11px;color:var(--text-2);margin-bottom:5px;line-height:1.5;
+}
+.t3-hl-item::before{content:'♥';color:var(--pink);flex-shrink:0;font-size:9px;margin-top:2px}
+.t3-rsn{border-radius:var(--r-sm);padding:11px 13px}
+.t3-gold   .t3-rsn{background:rgba(248,180,60,0.1);border:1.5px solid rgba(248,180,60,0.3)}
+.t3-silver .t3-rsn{background:rgba(128,112,192,0.08);border:1.5px solid var(--purple-l)}
+.t3-bronze .t3-rsn{background:rgba(200,160,220,0.1);border:1.5px solid rgba(200,160,220,0.35)}
+.t3-rsn h4{font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.t3-gold   .t3-rsn h4{color:#A07008}
+.t3-silver .t3-rsn h4{color:var(--purple)}
+.t3-bronze .t3-rsn h4{color:#8050A0}
+.t3-rsn p{font-size:11px;color:var(--text-m);line-height:1.6}
+
+/* ══════════════ COMPARISON ══════════════ */
+.cmp-sep{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  font-family:'VT323',monospace;font-size:14px;color:var(--text-m);letter-spacing:1px;
+}
+.cmp-sep::before,.cmp-sep::after{content:'';flex:1;height:1.5px;background:var(--purple-l)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.cmp-card{
+  background:rgba(255,255,255,0.82);
+  border:2.5px solid var(--purple-l);
+  border-radius:var(--r);overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:3px 3px 0px rgba(144,128,200,0.3);
+  transition:var(--t);
+}
+.cmp-card:hover{transform:translateY(-5px);box-shadow:4px 6px 0px rgba(144,128,200,0.4)}
+.cmp-card-bar{padding:7px 14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid rgba(255,255,255,0.3)}
+.cmp-card.cg .cmp-card-bar{background:linear-gradient(135deg,#C8900A,#E8B840)}
+.cmp-card.cs .cmp-card-bar{background:var(--bar)}
+.cmp-card.cb .cmp-card-bar{background:linear-gradient(135deg,#9070B0,#C0A0D8)}
+.cmp-card-bar-label{font-family:'VT323',monospace;font-size:13px;color:rgba(255,255,255,0.92);flex:1;text-align:center;letter-spacing:1px}
+.cmp-top{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 12px;border-bottom:1.5px solid var(--purple-l)}
+.cmp-medal{font-size:24px;flex-shrink:0;line-height:1.1}
+.cmp-name{font-size:12px;font-weight:800;color:var(--purple-d);margin-bottom:3px;line-height:1.25}
+.cmp-tag {font-size:10px;color:var(--text-m);line-height:1.4}
+.cmp-body{padding:14px 18px;flex:1;display:flex;flex-direction:column;gap:10px}
+.cmp-ph{font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.pick-yes{color:#3D9060}
+.pick-no {color:#C0608A}
+.cmp-pt{font-size:11px;color:var(--text-m);line-height:1.6}
+.cmp-foot{
+  padding:9px 18px;border-top:1.5px solid var(--purple-l);
+  font-size:10px;font-weight:700;text-align:center;
+  font-family:'VT323',monospace;font-size:13px;letter-spacing:.5px;
+}
+.cg .cmp-foot{color:#A07008;background:rgba(248,180,60,0.08)}
+.cs .cmp-foot{color:var(--purple);background:rgba(128,112,192,0.07)}
+.cb .cmp-foot{color:#8050A0;background:rgba(200,160,220,0.1)}
+
+/* ══════════════ TOP 10 TABLE ══════════════ */
+.tbl-scroll{overflow-x:auto}
+.rank-table{width:100%;border-collapse:collapse;min-width:680px}
+.rank-table thead tr{background:rgba(255,255,255,0.9)}
+.rank-table th{
+  padding:11px 16px;
+  font-family:'VT323',monospace;font-size:13px;letter-spacing:1px;
+  color:var(--text-2);text-align:left;
+  border-bottom:2px solid var(--purple-l);white-space:nowrap;
+}
+.rank-table tbody tr{border-bottom:1.5px solid var(--purple-l);transition:var(--t);cursor:pointer}
+.rank-table tbody tr:last-child{border-bottom:none}
+.rank-table tbody tr:hover{background:var(--pink-l)}
+.rank-table tbody tr:nth-child(odd){background:rgba(255,255,255,0.45)}
+.rank-table tbody tr:nth-child(odd):hover{background:var(--pink-l)}
+.rank-table td{padding:11px 16px;font-size:12px;color:var(--text-2);vertical-align:middle}
+.rk-num{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.rk-1{background:linear-gradient(135deg,#E8B840,#C8900A);color:#fff;box-shadow:2px 2px 0px rgba(180,120,0,0.4)}
+.rk-2{background:linear-gradient(135deg,#9888C8,#C4B8E8);color:#fff;box-shadow:2px 2px 0px rgba(100,80,160,0.4)}
+.rk-3{background:linear-gradient(135deg,#C0A0D8,#E8D8F8);color:#6040A0;box-shadow:2px 2px 0px rgba(160,120,200,0.4)}
+.rk-o{background:rgba(144,128,192,0.12);color:var(--text-m)}
+.rname{font-weight:800;color:var(--purple-d)}
+.rtype{font-size:9px;color:var(--text-m);font-weight:600}
+.sub-score{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:22px;border-radius:var(--r-pill);font-size:10px;font-weight:800}
+.ss-h{background:rgba(144,216,168,0.2);color:#3D9060;border:1.5px solid rgba(144,216,168,0.5)}
+.ss-m{background:var(--pink-l);color:#C0608A;border:1.5px solid rgba(240,160,190,0.4)}
+.ss-l{background:rgba(144,128,192,0.08);color:var(--text-m);border:1.5px solid var(--purple-l)}
+.ts{font-size:16px;font-weight:900}
+.ts-g{color:#C8900A}.ts-s{color:var(--purple)}.ts-b{color:#9070B0}.ts-o{color:var(--text-2);font-size:13px}
+
+/* ══════════════ DATASET ══════════════ */
+.ds-filter-bar{
+  background:rgba(255,255,255,0.85);
+  border:2.5px solid var(--purple-l);border-radius:var(--r);
+  padding:16px 20px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;
+  box-shadow:3px 3px 0px rgba(144,128,200,0.25);margin-bottom:12px;
+}
+.ds-flabel{font-family:'VT323',monospace;font-size:12px;color:var(--text-2);letter-spacing:1px;display:block;margin-bottom:4px}
+.ds-select,.ds-input{
+  background:rgba(255,255,255,0.9);border:2px solid var(--purple-l);
+  border-radius:var(--r-sm);color:var(--text);
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;
+  padding:7px 11px;outline:none;transition:var(--t);min-width:120px;
+}
+.ds-select:focus,.ds-input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(240,160,190,0.2)}
+.ds-input{min-width:150px}
+.ds-input::placeholder{color:var(--text-m);font-weight:400}
+.ds-sg{display:flex;flex-direction:column;gap:4px;min-width:140px}
+.ds-st{display:flex;justify-content:space-between;align-items:center}
+.ds-sv{font-family:'VT323',monospace;font-size:13px;color:var(--pink)}
+input[type=range].ds-range{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--purple-l);border-radius:99px;outline:none}
+input[type=range].ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--pink);cursor:pointer;box-shadow:1px 1px 0px rgba(200,100,150,0.4);border:2px solid #fff}
+.ds-clear{
+  padding:7px 14px;border-radius:var(--r-sm);
+  background:transparent;border:2px solid var(--purple-l);
+  color:var(--text-m);font-family:'Nunito',sans-serif;
+  font-size:11px;font-weight:700;cursor:pointer;
+  align-self:flex-end;transition:var(--t);
+}
+.ds-clear:hover{background:var(--pink-l);border-color:rgba(240,160,190,0.4);color:#C0608A}
+.ds-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.ds-count{font-family:'VT323',monospace;font-size:14px;color:var(--text-2)}
+.ds-count strong{color:var(--purple)}
+.ds-csv{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 16px;border-radius:var(--r-pill);
+  background:rgba(144,216,168,0.15);border:2px solid rgba(144,216,168,0.45);
+  color:#3D9060;font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;
+  cursor:pointer;box-shadow:2px 2px 0px rgba(60,140,80,0.2);transition:var(--t);
+}
+.ds-csv:hover{background:rgba(144,216,168,0.3)}
+.ds-tbl-wrap{
+  background:rgba(255,255,255,0.85);border:2.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+}
+.ds-table{width:100%;border-collapse:collapse;min-width:820px}
+.ds-table thead tr{background:rgba(255,255,255,0.95)}
+.ds-table th{
+  padding:10px 14px;font-family:'VT323',monospace;font-size:13px;letter-spacing:.8px;
+  color:var(--text-2);text-align:left;border-bottom:2px solid var(--purple-l);
+  white-space:nowrap;cursor:pointer;user-select:none;transition:var(--t);
+}
+.ds-table th:hover{color:var(--pink)}
+.ds-table th.sorted{color:var(--pink)}
+.sort-icon{font-size:9px;margin-left:2px;opacity:.5}
+.ds-table th.sorted .sort-icon{opacity:1}
+.ds-table tbody tr{border-bottom:1.5px solid var(--purple-l);transition:var(--t);cursor:pointer}
+.ds-table tbody tr:last-child{border-bottom:none}
+.ds-table tbody tr:hover{background:var(--pink-l)}
+.ds-table tbody tr:nth-child(odd){background:rgba(255,255,255,0.4)}
+.ds-table tbody tr:nth-child(odd):hover{background:var(--pink-l)}
+.ds-table td{padding:10px 14px;font-size:11px;color:var(--text-2);white-space:nowrap;vertical-align:middle}
+.ds-dtag{display:inline-block;padding:2px 8px;border-radius:var(--r-pill);font-size:9px;font-weight:700;background:rgba(255,255,255,0.8);border:1.5px solid var(--purple-l);color:var(--text-m)}
+.ds-dtag-low {background:rgba(144,216,168,0.15);color:#3D9060;border-color:rgba(144,216,168,0.5)}
+.ds-dtag-mid {background:var(--pink-l);color:#C0608A;border-color:rgba(240,160,190,0.4)}
+.ds-dtag-high{background:rgba(255,100,120,0.1);color:#C03050;border-color:rgba(255,100,120,0.35)}
+.ds-sp{display:inline-block;padding:2px 9px;border-radius:var(--r-pill);font-size:10px;font-weight:800}
+.ds-sh{background:rgba(144,216,168,0.2);color:#3D9060;border:1.5px solid rgba(144,216,168,0.5)}
+.ds-sm{background:var(--pink-l);color:#C0608A;border:1.5px solid rgba(240,160,190,0.4)}
+.ds-sl{background:rgba(144,128,192,0.1);color:var(--text-m);border:1.5px solid var(--purple-l)}
+.ds-none{text-align:center;padding:40px;color:var(--text-m);font-family:'VT323',monospace;font-size:18px}
+
+/* ══════════════ DARK MODE OVERRIDES ══════════════ */
+/* cards → dark navy in dark mode */
+[data-theme="dark"] .win,
+[data-theme="dark"] .hero-win,
+[data-theme="dark"] .q-win,
+[data-theme="dark"] .obj-card,
+[data-theme="dark"] .src-card,
+[data-theme="dark"] .t3-card,
+[data-theme="dark"] .cmp-card,
+[data-theme="dark"] .tool-chip,
+[data-theme="dark"] .tbl-wrap,
+[data-theme="dark"] .ds-filter-bar,
+[data-theme="dark"] .ds-tbl-wrap{
+  background:#0D2840;
+  border-color:rgba(74,168,232,0.35);
+  box-shadow:6px 6px 0px rgba(0,0,0,0.5);
+}
+/* exceptions — keep accent colors */
+[data-theme="dark"] .rk-1 *,[data-theme="dark"] .rk-2 *,[data-theme="dark"] .rk-3 *,
+[data-theme="dark"] .t3-bar *,[data-theme="dark"] .win-bar *,
+[data-theme="dark"] .cmp-card-bar *,[data-theme="dark"] .q-win-bar *{color:#fff}
+[data-theme="dark"] .ts-g{color:#B8780A!important}
+[data-theme="dark"] .ts-s{color:#1A5FAF!important}
+[data-theme="dark"] .ts-b{color:#7050A0!important}
+[data-theme="dark"] .ts-o{color:#2A5080!important}
+[data-theme="dark"] .t3-gold   .t3-score-num{color:#B8780A!important}
+[data-theme="dark"] .t3-silver .t3-score-num{color:#1A5FAF!important}
+[data-theme="dark"] .t3-bronze .t3-score-num{color:#7050A0!important}
+[data-theme="dark"] .t3-gold   .t3-ghost{color:#E8A820!important;opacity:.1}
+[data-theme="dark"] .t3-silver .t3-ghost{color:#1A5FAF!important;opacity:.08}
+[data-theme="dark"] .t3-bronze .t3-ghost{color:#7050A0!important;opacity:.08}
+[data-theme="dark"] .pick-yes{color:#1A8050!important}
+[data-theme="dark"] .pick-no{color:#B03040!important}
+[data-theme="dark"] .ds-dtag-low {color:#1A8050!important}
+[data-theme="dark"] .ds-dtag-mid {color:#B03040!important}
+[data-theme="dark"] .ds-dtag-high{color:#900030!important}
+[data-theme="dark"] .ss-h{color:#1A8050!important}
+[data-theme="dark"] .ss-m{color:#B03040!important}
+
+/* table rows */
+[data-theme="dark"] .rank-table thead tr,
+[data-theme="dark"] .ds-table thead tr{background:#0A1E38}
+[data-theme="dark"] .rank-table th,
+[data-theme="dark"] .ds-table th{color:#FFFFFF;border-color:rgba(74,168,232,0.2)}
+[data-theme="dark"] .rank-table tbody tr{border-color:rgba(74,168,232,0.12)}
+[data-theme="dark"] .rank-table tbody tr:nth-child(odd),
+[data-theme="dark"] .ds-table tbody tr:nth-child(odd){background:#0B2236}
+[data-theme="dark"] .rank-table tbody tr:hover,
+[data-theme="dark"] .ds-table tbody tr:hover{background:rgba(74,168,232,0.12)}
+[data-theme="dark"] .ds-table tbody tr{border-color:rgba(74,168,232,0.12)}
+
+/* accordion */
+[data-theme="dark"] .acc-wrap{background:#0D2840;border-color:rgba(74,168,232,0.3)}
+[data-theme="dark"] .acc-total{background:#0A1E38}
+[data-theme="dark"] .acc-total-label{color:#FFFFFF}
+[data-theme="dark"] .acc-total-pts{color:#4AA8E8}
+[data-theme="dark"] .acc-item{background:#0D2840;border-color:rgba(74,168,232,0.18)}
+[data-theme="dark"] .acc-item:hover,
+[data-theme="dark"] .acc-item.acc-open{background:#102E50}
+[data-theme="dark"] .acc-name{color:#FFFFFF}
+[data-theme="dark"] .acc-sub-th{color:#90B8D8}
+[data-theme="dark"] .acc-pts{color:#90B8D8}
+[data-theme="dark"] .acc-chevron{color:#90B8D8}
+[data-theme="dark"] .acc-item.acc-open .acc-pts,[data-theme="dark"] .acc-item.acc-open .acc-chevron{color:#4AA8E8}
+[data-theme="dark"] .acc-desc{color:#C0D8F0}
+[data-theme="dark"] .acc-tag{background:rgba(74,168,232,0.12);color:#4AA8E8;border-color:rgba(74,168,232,0.3)}
+
+/* inputs */
+[data-theme="dark"] .ds-select,
+[data-theme="dark"] .ds-input{background:#0A1E38;border-color:rgba(74,168,232,0.35);color:#D0E8FF}
+[data-theme="dark"] .ds-input::placeholder{color:#5A90BB}
+[data-theme="dark"] .ds-dtag{background:rgba(74,168,232,0.1);border-color:rgba(74,168,232,0.25);color:#4AA8E8}
+
+/* tool chip hover */
+[data-theme="dark"] .tool-chip:hover{background:#CCE4FF;border-color:rgba(74,168,232,0.6)}
+[data-theme="dark"] .tool-icon{filter:none}
+
+/* hero */
+[data-theme="dark"] .hero-chip{background:#0A1E38;border-color:rgba(74,168,232,0.35);color:#90B8D8}
+[data-theme="dark"] .hero-badge{background:rgba(74,168,232,0.12);border-color:rgba(74,168,232,0.4);color:#4AA8E8}
+
+/* q-item */
+[data-theme="dark"] .q-body{background:#0D2840}
+[data-theme="dark"] .q-item{background:#0A1E38;border-color:rgba(74,168,232,0.2);color:#FFFFFF}
+[data-theme="dark"] .q-item:hover{background:rgba(74,168,232,0.12)}
+[data-theme="dark"] .q-num{background:rgba(74,168,232,0.15);color:#4AA8E8;border-color:rgba(74,168,232,0.35)}
+
+/* t3 reasoning */
+[data-theme="dark"] .t3-gold   .t3-rsn{background:rgba(200,130,10,0.1)!important;border-color:rgba(200,130,10,0.25)!important}
+[data-theme="dark"] .t3-silver .t3-rsn{background:rgba(26,95,175,0.08)!important;border-color:rgba(26,95,175,0.25)!important}
+[data-theme="dark"] .t3-bronze .t3-rsn{background:rgba(112,80,160,0.08)!important;border-color:rgba(112,80,160,0.25)!important}
+[data-theme="dark"] .t3-mini{background:#0A1E38;border-color:rgba(74,168,232,0.25)}
+[data-theme="dark"] .t3-mini-val{color:#FFFFFF}
+[data-theme="dark"] .t3-mini-lbl{color:#90B8D8}
+[data-theme="dark"] .t3-hl-item{color:#C0D8F0}
+[data-theme="dark"] .t3-rsn p{color:#C0D8F0}
+[data-theme="dark"] .t3-gold   .t3-rsn h4{color:#B8780A!important}
+[data-theme="dark"] .t3-silver .t3-rsn h4{color:#1A5FAF!important}
+[data-theme="dark"] .t3-bronze .t3-rsn h4{color:#7050A0!important}
+
+/* cmp */
+[data-theme="dark"] .cmp-top{border-color:rgba(74,168,232,0.2)}
+[data-theme="dark"] .cmp-foot{background:#0A1E38!important}
+[data-theme="dark"] .cg .cmp-foot{color:#E8A820!important}
+[data-theme="dark"] .cs .cmp-foot{color:#4AA8E8!important}
+[data-theme="dark"] .cb .cmp-foot{color:#B090E8!important}
+
+/* sec label */
+[data-theme="dark"] .sec-num{background:#0A1E38;border-color:rgba(74,168,232,0.4);color:#4AA8E8}
+[data-theme="dark"] .sec-title{color:#D0E8FF}
+[data-theme="dark"] .sec-deco{color:#4AA8E8}
+
+/* obj icon */
+[data-theme="dark"] .obj-icon{background:rgba(26,95,175,0.15);border-color:rgba(26,95,175,0.35)}
+[data-theme="dark"] .src-ico-a{background:rgba(26,95,175,0.15);border-color:rgba(26,95,175,0.35)}
+[data-theme="dark"] .src-ico-b{background:rgba(56,178,138,0.15);border-color:rgba(56,178,138,0.4)}
+[data-theme="dark"] .src-link{background:rgba(26,95,175,0.1);color:#1A5FAF;border-color:rgba(26,95,175,0.3)}
+
+/* ══════════════ THEME TOGGLE ══════════════ */
+#theme-toggle{
+  margin-left:auto;flex-shrink:0;
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.3);
+  border-radius:var(--r-pill);
+  padding:5px 14px;
+  font-size:16px;cursor:pointer;
+  transition:var(--t);
+  line-height:1;
+}
+#theme-toggle:hover{background:rgba(255,255,255,0.28);transform:scale(1.08)}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media(max-width:900px){
+  .hero-content{flex-direction:column}
+  .hero-right{align-items:flex-start}
+  .obj-grid,.src-grid,.t3-grid,.cmp-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .ds-filter-bar{flex-direction:column}
+  .ds-select,.ds-input,.ds-sg{min-width:100%;width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <div class="nav-inner">
+    <a class="nav-link" href="#hero">◆ HOME</a>
+    <a class="nav-link" href="#objective">OBJECTIVE</a>
+    <a class="nav-link" href="#workflow">WORKFLOW</a>
+    <a class="nav-link" href="#tools">TOOLS</a>
+    <a class="nav-link" href="#sources">SOURCES</a>
+    <a class="nav-link" href="#scoring">SCORING</a>
+    <a class="nav-link" href="#top3">TOP 3</a>
+    <a class="nav-link" href="#comparison">COMPARE</a>
+    <a class="nav-link" href="#ranking">RANKING</a>
+    <a class="nav-link" href="#dataset">DATASET</a>
+    <button id="theme-toggle" title="Toggle dark / light mode">☀️</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+<div class="container">
+  <div class="hero-win">
+    <div class="hero-bar">
+      <div class="win-dots"><span></span><span></span><span></span></div>
+      <span class="hero-bar-title">PROJECT ♥ RESTAURANT INTELLIGENCE DASHBOARD</span>
+      <span style="color:rgba(255,255,255,0.7);font-size:13px">♥</span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <h1 class="hero-title">[Project Name]</h1>
+        <p class="hero-sub">Help teams of 8–12 people make restaurant decisions systematically by using AI to analyze real data from Google Maps across 5 key districts.</p>
+        <div class="hero-chips">
+          <span class="hero-chip">🗺️ 5 Zones · Siam · Ari · Thonglor · Asok · Phrom Phong</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <span class="hero-badge">🗓️ 7 June 2026</span>
+        <span class="hero-badge">✍️ Created by Kritsada</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- OBJECTIVE -->
+<section id="objective" class="section">
+<div class="container">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <span class="sec-title">OBJECTIVE</span>
+    <span class="sec-deco">◆</span>
+  </div>
+  <div class="obj-grid">
+    <div class="win obj-win">
+      <div class="win-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="win-label">GOAL</span><span class="win-heart">◆</span></div>
+      <div class="win-body">
+        <div class="obj-icon">🎯</div>
+        <h3>Primary Objective</h3>
+        <p>[Describe the primary goal — e.g., "Identify the highest-value restaurants in [Zone] that deliver superior quality, consistency, and guest experience across all measured dimensions."]</p>
+      </div>
+    </div>
+    <div class="win obj-win">
+      <div class="win-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="win-label">METHOD</span><span class="win-heart">◆</span></div>
+      <div class="win-body">
+        <div class="obj-icon" style="background:rgba(144,216,168,0.15);border-color:rgba(144,216,168,0.4)">📐</div>
+        <h3>Methodology</h3>
+        <p>[All restaurants evaluated using a standardized 100-point rubric derived from aggregated review data, AI analysis, and real-time pricing intelligence.]</p>
+      </div>
+    </div>
+  </div>
+  <div class="q-win">
+    <div class="q-win-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="q-win-title">QUESTIONS ♥</span></div>
+    <div class="q-body">
+      <div class="q-item"><div class="q-num">1</div>[Which restaurant delivers the best food quality relative to price in this zone?]</div>
+      <div class="q-item"><div class="q-num">2</div>[Which options offer the most consistent guest experience based on review data?]</div>
+      <div class="q-item"><div class="q-num">3</div>[What clear trade-offs exist between the top 3 contenders?]</div>
+      <div class="q-item"><div class="q-num">4</div>[Which restaurant is best for a specific use case, e.g., business dining or family dining?]</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">02</span><span class="sec-title">WORKFLOW</span><span class="sec-deco">◆</span></div>
+  <div class="win">
+    <div class="win-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="win-label">PIPELINE STATUS — ACTIVE</span><span class="win-heart">◆</span></div>
+    <div class="win-body">
+      <div class="wf-track">
+        <div class="wf-step"><div class="wf-dot">🕷️<div class="wf-num">1</div></div><div class="wf-title">Scraping</div><div class="wf-desc">Apify actors harvest raw restaurant data at scale</div></div>
+        <div class="wf-step"><div class="wf-dot">📊<div class="wf-num">2</div></div><div class="wf-title">Sheets</div><div class="wf-desc">Data piped into normalized sheets for staging</div></div>
+        <div class="wf-step"><div class="wf-dot">🤖<div class="wf-num">3</div></div><div class="wf-title">AI Analysis</div><div class="wf-desc">Claude evaluates each restaurant across rubric</div></div>
+        <div class="wf-step"><div class="wf-dot">⚡<div class="wf-num">4</div></div><div class="wf-title">Automation</div><div class="wf-desc">n8n orchestrates the full pipeline end-to-end</div></div>
+        <div class="wf-step"><div class="wf-dot">🌐<div class="wf-num">5</div></div><div class="wf-title">Dashboard</div><div class="wf-desc">Results rendered as this interactive report</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">03</span><span class="sec-title">TOOLS</span><span class="sec-deco">◆</span></div>
+  <div class="tools-grid">
+    <div class="tool-chip"><div class="tool-icon">🕸️</div><div class="tool-name">Apify</div><div class="tool-role">Web Scraping</div></div>
+    <div class="tool-chip"><div class="tool-icon">📋</div><div class="tool-name">Google Sheets</div><div class="tool-role">Data Storage</div></div>
+    <div class="tool-chip"><div class="tool-icon">🤖</div><div class="tool-name">Claude AI</div><div class="tool-role">AI Analysis</div></div>
+    <div class="tool-chip"><div class="tool-icon">⚡</div><div class="tool-name">n8n</div><div class="tool-role">Automation</div></div>
+    <div class="tool-chip"><div class="tool-icon">🌐</div><div class="tool-name">HTML / CSS</div><div class="tool-role">Report UI</div></div>
+    <div class="tool-chip"><div class="tool-icon">✨</div><div class="tool-name">JavaScript</div><div class="tool-role">Interactivity</div></div>
+    <div class="tool-chip"><div class="tool-icon">🗺️</div><div class="tool-name">[Tool 7]</div><div class="tool-role">[Role]</div></div>
+    <div class="tool-chip"><div class="tool-icon">🔗</div><div class="tool-name">[Tool 8]</div><div class="tool-role">[Role]</div></div>
+  </div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">04</span><span class="sec-title">SOURCES</span><span class="sec-deco">◆</span></div>
+  <div class="src-grid">
+    <div class="src-card"><div class="src-ico src-ico-a">🗂️</div><div class="src-info"><h3>[Data Source 1]</h3><p>[Aggregated review data including ratings, review counts, price range, cuisine type, and location metadata scraped via Apify.]</p><a href="#" class="src-link">↗ View Source</a></div></div>
+    <div class="src-card"><div class="src-ico src-ico-b">🔍</div><div class="src-info"><h3>[Data Source 2]</h3><p>[Real-time menu intelligence and pricing data, cross-validated against a secondary review index for accuracy.]</p><a href="#" class="src-link">↗ View Source</a></div></div>
+  </div>
+</div>
+</section>
+
+<!-- SCORING -->
+<section id="scoring" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">05</span><span class="sec-title">SCORING</span><span class="sec-deco">◆</span></div>
+  <div class="acc-wrap">
+    <div class="acc-total"><span class="acc-total-label">TOTAL POSSIBLE SCORE</span><div class="acc-total-bar"><div class="acc-total-fill"></div></div><span class="acc-total-pts">100 PTS</span></div>
+    <div class="acc-item acc-open">
+      <button class="acc-trigger"><div class="acc-trigger-left"><span class="acc-num">01</span><div><div class="acc-name">Rating &amp; Review Quality</div><div class="acc-sub-th">คุณภาพคะแนนและรีวิว</div></div></div><div class="acc-trigger-right"><div class="acc-bar-mini"><div class="acc-bar-mini-fill" style="width:25%"></div></div><span class="acc-pts">25 PTS</span><span class="acc-chevron">›</span></div></button>
+      <div class="acc-body"><p class="acc-desc">[Star rating, review volume, recency weighting, and sentiment quality across all data sources.]</p><div class="acc-tags"><span class="acc-tag">Star Rating</span><span class="acc-tag">Review Volume</span><span class="acc-tag">Recency</span><span class="acc-tag">Sentiment</span></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><div class="acc-trigger-left"><span class="acc-num">02</span><div><div class="acc-name">Group Suitability</div><div class="acc-sub-th">ความเหมาะกับกลุ่ม</div></div></div><div class="acc-trigger-right"><div class="acc-bar-mini"><div class="acc-bar-mini-fill" style="width:20%"></div></div><span class="acc-pts">20 PTS</span><span class="acc-chevron">›</span></div></button>
+      <div class="acc-body"><p class="acc-desc">[Capacity, private room availability, noise level, and booking flexibility for groups.]</p><div class="acc-tags"><span class="acc-tag">Capacity</span><span class="acc-tag">Private Room</span><span class="acc-tag">Booking</span><span class="acc-tag">Noise Level</span></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><div class="acc-trigger-left"><span class="acc-num">03</span><div><div class="acc-name">Price Suitability</div><div class="acc-sub-th">ความเหมาะของราคา</div></div></div><div class="acc-trigger-right"><div class="acc-bar-mini"><div class="acc-bar-mini-fill" style="width:15%"></div></div><span class="acc-pts">15 PTS</span><span class="acc-chevron">›</span></div></button>
+      <div class="acc-body"><p class="acc-desc">[Price per person vs. market average. Considers value-to-spend ratio and portion size.]</p><div class="acc-tags"><span class="acc-tag">Price / Head</span><span class="acc-tag">Benchmark</span><span class="acc-tag">Portion</span></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><div class="acc-trigger-left"><span class="acc-num">04</span><div><div class="acc-name">Travel Convenience</div><div class="acc-sub-th">ความสะดวกการเดินทาง</div></div></div><div class="acc-trigger-right"><div class="acc-bar-mini"><div class="acc-bar-mini-fill" style="width:15%"></div></div><span class="acc-pts">15 PTS</span><span class="acc-chevron">›</span></div></button>
+      <div class="acc-body"><p class="acc-desc">[BTS/MRT proximity, parking, walkability, and delivery accessibility.]</p><div class="acc-tags"><span class="acc-tag">BTS / MRT</span><span class="acc-tag">Parking</span><span class="acc-tag">Walkability</span><span class="acc-tag">Delivery</span></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><div class="acc-trigger-left"><span class="acc-num">05</span><div><div class="acc-name">Data Completeness</div><div class="acc-sub-th">ความครบของข้อมูล</div></div></div><div class="acc-trigger-right"><div class="acc-bar-mini"><div class="acc-bar-mini-fill" style="width:15%"></div></div><span class="acc-pts">15 PTS</span><span class="acc-chevron">›</span></div></button>
+      <div class="acc-body"><p class="acc-desc">[Menu, pricing, hours, photos, and contact info availability.]</p><div class="acc-tags"><span class="acc-tag">Menu</span><span class="acc-tag">Photos</span><span class="acc-tag">Hours</span><span class="acc-tag">Contact</span></div></div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger"><div class="acc-trigger-left"><span class="acc-num">06</span><div><div class="acc-name">Uniqueness / Experience</div><div class="acc-sub-th">ความพิเศษ / ประสบการณ์</div></div></div><div class="acc-trigger-right"><div class="acc-bar-mini"><div class="acc-bar-mini-fill" style="width:10%"></div></div><span class="acc-pts">10 PTS</span><span class="acc-chevron">›</span></div></button>
+      <div class="acc-body"><p class="acc-desc">[Distinctive concept, signature dishes, or atmosphere that sets the restaurant apart.]</p><div class="acc-tags"><span class="acc-tag">Concept</span><span class="acc-tag">Signature Dish</span><span class="acc-tag">Atmosphere</span></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TOP 3 -->
+<section id="top3" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">06</span><span class="sec-title">TOP3</span><span class="sec-deco">◆</span></div>
+  <div class="t3-grid">
+    <div class="t3-card t3-gold">
+      <div class="t3-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="t3-bar-label">RANK #1 — CHAMPION</span></div>
+      <div class="t3-header">
+        <span class="t3-medal">🥇</span>
+        <div class="t3-ghost">[92]</div>
+        <div class="t3-name">[Restaurant Name 1]</div>
+        <div class="t3-type">[Cuisine] · [Price Range] · [Zone]</div>
+        <div class="t3-score-row"><div class="t3-score-num">[92]</div><div class="t3-score-meta">out of 100<br/><span class="tag tag-yellow" style="margin-top:4px">Best Overall</span></div></div>
+      </div>
+      <div class="t3-body">
+        <div class="t3-minis">
+          <div class="t3-mini"><div class="t3-mini-val">[24]</div><div class="t3-mini-lbl">Rating</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[19]</div><div class="t3-mini-lbl">Group</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[18]</div><div class="t3-mini-lbl">Price</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[13]</div><div class="t3-mini-lbl">Travel</div></div>
+        </div>
+        <div class="t3-hl"><h4>Key Points</h4>
+          <div class="t3-hl-item">[Outstanding signature dish with premium ingredients]</div>
+          <div class="t3-hl-item">[Exceptional consistency across all review periods]</div>
+          <div class="t3-hl-item">[Unique differentiator — only restaurant with [Feature]]</div>
+        </div>
+        <div class="t3-rsn"><h4>Reasoning</h4><p>[Ranked #1 across 4 of 6 scored dimensions. Food quality and service outperform zone median by [X]%. Worth the premium for high-stakes dining.]</p></div>
+      </div>
+    </div>
+    <div class="t3-card t3-silver">
+      <div class="t3-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="t3-bar-label">RANK #2 — RUNNER_UP</span></div>
+      <div class="t3-header">
+        <span class="t3-medal">🥈</span>
+        <div class="t3-ghost">[88]</div>
+        <div class="t3-name">[Restaurant Name 2]</div>
+        <div class="t3-type">[Cuisine] · [Price Range] · [Zone]</div>
+        <div class="t3-score-row"><div class="t3-score-num">[88]</div><div class="t3-score-meta">out of 100<br/><span class="tag tag-purple" style="margin-top:4px">Best Value</span></div></div>
+      </div>
+      <div class="t3-body">
+        <div class="t3-minis">
+          <div class="t3-mini"><div class="t3-mini-val">[22]</div><div class="t3-mini-lbl">Rating</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[18]</div><div class="t3-mini-lbl">Group</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[19]</div><div class="t3-mini-lbl">Price</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[12]</div><div class="t3-mini-lbl">Travel</div></div>
+        </div>
+        <div class="t3-hl"><h4>Key Points</h4>
+          <div class="t3-hl-item">[Best price-to-quality ratio in zone — highest value score]</div>
+          <div class="t3-hl-item">[Ideal for repeat visits — consistent performance]</div>
+          <div class="t3-hl-item">[Strong delivery ratings — [X]% positive off-premise]</div>
+        </div>
+        <div class="t3-rsn"><h4>Reasoning</h4><p>[Highest value sub-score ([19]/20). Superior value proposition makes it the rational choice for everyday quality dining.]</p></div>
+      </div>
+    </div>
+    <div class="t3-card t3-bronze">
+      <div class="t3-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="t3-bar-label">RANK #3 — NOTABLE</span></div>
+      <div class="t3-header">
+        <span class="t3-medal">🥉</span>
+        <div class="t3-ghost">[85]</div>
+        <div class="t3-name">[Restaurant Name 3]</div>
+        <div class="t3-type">[Cuisine] · [Price Range] · [Zone]</div>
+        <div class="t3-score-row"><div class="t3-score-num">[85]</div><div class="t3-score-meta">out of 100<br/><span class="tag tag-pink" style="margin-top:4px">Best Ambiance</span></div></div>
+      </div>
+      <div class="t3-body">
+        <div class="t3-minis">
+          <div class="t3-mini"><div class="t3-mini-val">[21]</div><div class="t3-mini-lbl">Rating</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[17]</div><div class="t3-mini-lbl">Group</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[17]</div><div class="t3-mini-lbl">Price</div></div>
+          <div class="t3-mini"><div class="t3-mini-val">[13]</div><div class="t3-mini-lbl">Travel</div></div>
+        </div>
+        <div class="t3-hl"><h4>Key Points</h4>
+          <div class="t3-hl-item">[Top ambiance score ([13]/15) — best atmosphere]</div>
+          <div class="t3-hl-item">[Best location accessibility — direct transit access]</div>
+          <div class="t3-hl-item">[Rising sentiment — trending +[X]% over [N] months]</div>
+        </div>
+        <div class="t3-rsn"><h4>Reasoning</h4><p>[Leads in ambiance and location scores. Best choice for experiential or social dining where atmosphere is the main goal.]</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">07</span><span class="sec-title">COMPARE</span><span class="sec-deco">◆</span></div>
+  <div class="cmp-sep">♥ PICK THE RIGHT ONE FOR YOUR SITUATION ♥</div>
+  <div class="cmp-grid">
+    <div class="cmp-card cg">
+      <div class="cmp-card-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="cmp-card-bar-label">CHAMPION ♥</span></div>
+      <div class="cmp-top"><span class="cmp-medal">🥇</span><div><div class="cmp-name">[Restaurant Name 1]</div><div class="cmp-tag">Quality &amp; experience first</div></div></div>
+      <div class="cmp-body">
+        <div><div class="cmp-ph pick-yes">✓ PICK THIS IF...</div><div class="cmp-pt">[Hosting a client dinner, celebrating a milestone, or need a restaurant that won't disappoint — budget is not the deciding factor.]</div></div>
+        <div><div class="cmp-ph pick-no">✗ SKIP THIS IF...</div><div class="cmp-pt">[You need a budget-friendly everyday option. The premium pricing is real.]</div></div>
+      </div>
+      <div class="cmp-foot">WINS 4 OF 6 DIMENSIONS ♥ SCORE [92]</div>
+    </div>
+    <div class="cmp-card cs">
+      <div class="cmp-card-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="cmp-card-bar-label">RUNNER UP ♥</span></div>
+      <div class="cmp-top"><span class="cmp-medal">🥈</span><div><div class="cmp-name">[Restaurant Name 2]</div><div class="cmp-tag">Value &amp; reliability</div></div></div>
+      <div class="cmp-body">
+        <div><div class="cmp-ph pick-yes">✓ PICK THIS IF...</div><div class="cmp-pt">[Best price-to-quality ratio in zone. Great for repeat visits and consistent quality on a reasonable budget.]</div></div>
+        <div><div class="cmp-ph pick-no">✗ SKIP THIS IF...</div><div class="cmp-pt">[Atmosphere is a priority — ambiance scores trail both #1 and #3.]</div></div>
+      </div>
+      <div class="cmp-foot">BEST VALUE [19/20] ♥ SCORE [88]</div>
+    </div>
+    <div class="cmp-card cb">
+      <div class="cmp-card-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="cmp-card-bar-label">NOTABLE PICK ♥</span></div>
+      <div class="cmp-top"><span class="cmp-medal">🥉</span><div><div class="cmp-name">[Restaurant Name 3]</div><div class="cmp-tag">Atmosphere defines the visit</div></div></div>
+      <div class="cmp-body">
+        <div><div class="cmp-ph pick-yes">✓ PICK THIS IF...</div><div class="cmp-pt">[The dining environment is the point — top ambiance, best transit, rising sentiment. Ideal for social outings.]</div></div>
+        <div><div class="cmp-ph pick-no">✗ SKIP THIS IF...</div><div class="cmp-pt">[Service consistency is critical — lowest service score in top 3 and smaller review sample.]</div></div>
+      </div>
+      <div class="cmp-foot">BEST AMBIANCE [13/15] ♥ SCORE [85]</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TOP 10 -->
+<section id="ranking" class="section">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">08</span><span class="sec-title">RANKING</span><span class="sec-deco">◆</span></div>
+  <div class="win">
+    <div class="win-bar"><div class="win-dots"><span></span><span></span><span></span></div><span class="win-label">TOP 10 RESTAURANT SCOREBOARD</span><span class="win-heart">◆</span></div>
+    <div class="win-body" style="padding:0">
+      <div class="tbl-scroll">
+        <table class="rank-table">
+          <thead><tr><th>#</th><th>Restaurant</th><th>Cuisine</th><th>Rating</th><th>Group</th><th>Price</th><th>Travel</th><th>Data</th><th>Unique</th><th>Total</th><th>Tag</th></tr></thead>
+          <tbody>
+            <tr><td><span class="rk-num rk-1">1</span></td><td><div class="rname">[Restaurant 1]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-pink">[Type]</span></td><td><span class="sub-score ss-h">[24]</span></td><td><span class="sub-score ss-h">[19]</span></td><td><span class="sub-score ss-m">[18]</span></td><td><span class="sub-score ss-h">[13]</span></td><td><span class="sub-score ss-h">[9]</span></td><td><span class="sub-score ss-m">[9]</span></td><td class="ts ts-g">[92]</td><td><span class="tag tag-yellow">Best Overall</span></td></tr>
+            <tr><td><span class="rk-num rk-2">2</span></td><td><div class="rname">[Restaurant 2]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-purple">[Type]</span></td><td><span class="sub-score ss-h">[22]</span></td><td><span class="sub-score ss-h">[18]</span></td><td><span class="sub-score ss-h">[19]</span></td><td><span class="sub-score ss-m">[12]</span></td><td><span class="sub-score ss-h">[9]</span></td><td><span class="sub-score ss-m">[8]</span></td><td class="ts ts-s">[88]</td><td><span class="tag tag-purple">Best Value</span></td></tr>
+            <tr><td><span class="rk-num rk-3">3</span></td><td><div class="rname">[Restaurant 3]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-pink">[Type]</span></td><td><span class="sub-score ss-h">[21]</span></td><td><span class="sub-score ss-m">[17]</span></td><td><span class="sub-score ss-m">[17]</span></td><td><span class="sub-score ss-h">[13]</span></td><td><span class="sub-score ss-m">[8]</span></td><td><span class="sub-score ss-h">[9]</span></td><td class="ts ts-b">[85]</td><td><span class="tag tag-pink">Best Ambiance</span></td></tr>
+            <tr><td><span class="rk-num rk-o">4</span></td><td><div class="rname">[Restaurant 4]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-mint">[Type]</span></td><td><span class="sub-score ss-m">[20]</span></td><td><span class="sub-score ss-m">[16]</span></td><td><span class="sub-score ss-h">[18]</span></td><td><span class="sub-score ss-m">[11]</span></td><td><span class="sub-score ss-m">[8]</span></td><td><span class="sub-score ss-m">[8]</span></td><td class="ts ts-o">[81]</td><td>—</td></tr>
+            <tr><td><span class="rk-num rk-o">5</span></td><td><div class="rname">[Restaurant 5]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-purple">[Type]</span></td><td><span class="sub-score ss-m">[19]</span></td><td><span class="sub-score ss-m">[16]</span></td><td><span class="sub-score ss-m">[16]</span></td><td><span class="sub-score ss-m">[11]</span></td><td><span class="sub-score ss-m">[8]</span></td><td><span class="sub-score ss-m">[9]</span></td><td class="ts ts-o">[79]</td><td>—</td></tr>
+            <tr><td><span class="rk-num rk-o">6</span></td><td><div class="rname">[Restaurant 6]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-pink">[Type]</span></td><td><span class="sub-score ss-l">[18]</span></td><td><span class="sub-score ss-l">[15]</span></td><td><span class="sub-score ss-m">[16]</span></td><td><span class="sub-score ss-l">[11]</span></td><td><span class="sub-score ss-l">[7]</span></td><td><span class="sub-score ss-l">[8]</span></td><td class="ts ts-o">[75]</td><td>—</td></tr>
+            <tr><td><span class="rk-num rk-o">7</span></td><td><div class="rname">[Restaurant 7]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-mint">[Type]</span></td><td><span class="sub-score ss-l">[17]</span></td><td><span class="sub-score ss-l">[14]</span></td><td><span class="sub-score ss-l">[15]</span></td><td><span class="sub-score ss-l">[11]</span></td><td><span class="sub-score ss-l">[7]</span></td><td><span class="sub-score ss-l">[8]</span></td><td class="ts ts-o">[72]</td><td>—</td></tr>
+            <tr><td><span class="rk-num rk-o">8</span></td><td><div class="rname">[Restaurant 8]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-purple">[Type]</span></td><td><span class="sub-score ss-l">[17]</span></td><td><span class="sub-score ss-l">[14]</span></td><td><span class="sub-score ss-l">[14]</span></td><td><span class="sub-score ss-l">[10]</span></td><td><span class="sub-score ss-l">[7]</span></td><td><span class="sub-score ss-l">[7]</span></td><td class="ts ts-o">[69]</td><td>—</td></tr>
+            <tr><td><span class="rk-num rk-o">9</span></td><td><div class="rname">[Restaurant 9]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-pink">[Type]</span></td><td><span class="sub-score ss-l">[16]</span></td><td><span class="sub-score ss-l">[13]</span></td><td><span class="sub-score ss-l">[14]</span></td><td><span class="sub-score ss-l">[10]</span></td><td><span class="sub-score ss-l">[6]</span></td><td><span class="sub-score ss-l">[7]</span></td><td class="ts ts-o">[66]</td><td>—</td></tr>
+            <tr><td><span class="rk-num rk-o">10</span></td><td><div class="rname">[Restaurant 10]</div><div class="rtype">[Cuisine]</div></td><td><span class="tag tag-mint">[Type]</span></td><td><span class="sub-score ss-l">[15]</span></td><td><span class="sub-score ss-l">[12]</span></td><td><span class="sub-score ss-l">[13]</span></td><td><span class="sub-score ss-l">[10]</span></td><td><span class="sub-score ss-l">[6]</span></td><td><span class="sub-score ss-l">[7]</span></td><td class="ts ts-o">[63]</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- DATASET -->
+<section id="dataset" class="section" style="padding-bottom:60px">
+<div class="container">
+  <div class="sec-head"><span class="sec-num">09</span><span class="sec-title">DATASET</span><span class="sec-deco">◆</span></div>
+  <div class="ds-filter-bar">
+    <div><span class="ds-flabel">🍽️ CUISINE</span><select class="ds-select" id="ds-cuisine"><option value="">All Types</option><option>[Cuisine 1]</option><option>[Cuisine 2]</option><option>[Cuisine 3]</option><option>[Cuisine 4]</option></select></div>
+    <div><span class="ds-flabel">🎯 SCENARIO</span><select class="ds-select" id="ds-scenario"><option value="">All Scenarios</option><option>[Business Dining]</option><option>[Casual / Group]</option><option>[Date Night]</option><option>[Family Friendly]</option></select></div>
+    <div><span class="ds-flabel">⚠️ RISK</span><select class="ds-select" id="ds-risk"><option value="">All Levels</option><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option></select></div>
+    <div class="ds-sg"><div class="ds-st"><span class="ds-flabel">💯 MIN SCORE</span><span class="ds-sv" id="ds-sv">≥ 0</span></div><input type="range" class="ds-range" id="ds-score-min" min="0" max="100" value="0"/></div>
+    <div><span class="ds-flabel">🔍 SEARCH</span><input type="text" class="ds-input" id="ds-search" placeholder="Name or zone…"/></div>
+    <button class="ds-clear" id="ds-clear">✕ CLEAR</button>
+  </div>
+  <div class="ds-meta">
+    <div class="ds-count">SHOWING <strong id="ds-shown">10</strong> RESULTS</div>
+    <button class="ds-csv" id="ds-csv">⬇ DOWNLOAD CSV</button>
+  </div>
+  <div class="ds-tbl-wrap">
+    <div class="tbl-scroll">
+      <table class="ds-table" id="ds-table">
+        <thead><tr>
+          <th data-col="rank"># <span class="sort-icon">↕</span></th>
+          <th data-col="name">Restaurant <span class="sort-icon">↕</span></th>
+          <th data-col="cuisine">Cuisine <span class="sort-icon">↕</span></th>
+          <th data-col="area">Zone <span class="sort-icon">↕</span></th>
+          <th data-col="scenario">Scenario <span class="sort-icon">↕</span></th>
+          <th data-col="risk">Risk <span class="sort-icon">↕</span></th>
+          <th data-col="score">Score <span class="sort-icon">↕</span></th>
+          <th>Verdict</th>
+        </tr></thead>
+        <tbody id="ds-tbody"></tbody>
+      </table>
+      <div class="ds-none" id="ds-empty" style="display:none">◆ NO RESULTS — TRY CLEARING FILTERS ♥</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<script>
+// Theme toggle
+(function(){
+  const btn=document.getElementById('theme-toggle');
+  const saved=localStorage.getItem('theme')||'light';
+  applyTheme(saved);
+  btn.addEventListener('click',()=>{
+    const cur=document.documentElement.dataset.theme==='dark'?'dark':'light';
+    const next=cur==='dark'?'light':'dark';
+    applyTheme(next);
+    localStorage.setItem('theme',next);
+  });
+  function applyTheme(t){
+    document.documentElement.dataset.theme=t;
+    btn.textContent=t==='dark'?'☀️':'🌙';
+  }
+})();
+
+// Accordion
+document.querySelectorAll('.acc-trigger').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const it=b.closest('.acc-item'),open=it.classList.contains('acc-open');
+    document.querySelectorAll('.acc-item.acc-open').forEach(e=>e.classList.remove('acc-open'));
+    if(!open)it.classList.add('acc-open');
+  });
+});
+// Nav active
+document.querySelectorAll('section[id]').forEach(s=>{
+  new IntersectionObserver(en=>{
+    en.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.nav-link').forEach(l=>{l.style.color='';l.style.borderColor=''});
+        const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+        if(a){a.style.color='#fff';a.style.borderColor='var(--pink)'}
+      }
+    });
+  },{threshold:0.35}).observe(s);
+});
+// Dataset
+const DS=[
+  {rank:1,name:"[Restaurant Name 1]",cuisine:"[Cuisine 1]",area:"[Zone 1]",scenario:"[Business Dining]",risk:"Low",score:92,verdict:"Best Overall"},
+  {rank:2,name:"[Restaurant Name 2]",cuisine:"[Cuisine 2]",area:"[Zone 2]",scenario:"[Casual / Group]",risk:"Low",score:88,verdict:"Best Value"},
+  {rank:3,name:"[Restaurant Name 3]",cuisine:"[Cuisine 3]",area:"[Zone 3]",scenario:"[Date Night]",risk:"Low",score:85,verdict:"Best Ambiance"},
+  {rank:4,name:"[Restaurant Name 4]",cuisine:"[Cuisine 1]",area:"[Zone 4]",scenario:"[Family Friendly]",risk:"Low",score:81,verdict:"—"},
+  {rank:5,name:"[Restaurant Name 5]",cuisine:"[Cuisine 2]",area:"[Zone 1]",scenario:"[Casual / Group]",risk:"Medium",score:79,verdict:"—"},
+  {rank:6,name:"[Restaurant Name 6]",cuisine:"[Cuisine 3]",area:"[Zone 2]",scenario:"[Family Friendly]",risk:"Medium",score:75,verdict:"—"},
+  {rank:7,name:"[Restaurant Name 7]",cuisine:"[Cuisine 4]",area:"[Zone 3]",scenario:"[Date Night]",risk:"Medium",score:72,verdict:"—"},
+  {rank:8,name:"[Restaurant Name 8]",cuisine:"[Cuisine 1]",area:"[Zone 4]",scenario:"[Casual / Group]",risk:"High",score:69,verdict:"—"},
+  {rank:9,name:"[Restaurant Name 9]",cuisine:"[Cuisine 2]",area:"[Zone 1]",scenario:"[Business Dining]",risk:"High",score:66,verdict:"—"},
+  {rank:10,name:"[Restaurant Name 10]",cuisine:"[Cuisine 4]",area:"[Zone 2]",scenario:"[Family Friendly]",risk:"High",score:63,verdict:"—"},
+];
+let sc='rank',sa=true;
+const scls=s=>s>=85?'ds-sh':s>=70?'ds-sm':'ds-sl';
+const rkcls=r=>r===1?'rk-1':r===2?'rk-2':r===3?'rk-3':'rk-o';
+const rkcls2=r=>r==='Low'?'ds-dtag-low':r==='Medium'?'ds-dtag-mid':'ds-dtag-high';
+function filt(){
+  const c=document.getElementById('ds-cuisine').value;
+  const s2=document.getElementById('ds-scenario').value;
+  const r=document.getElementById('ds-risk').value;
+  const mn=+document.getElementById('ds-score-min').value;
+  const q=document.getElementById('ds-search').value.toLowerCase();
+  return DS.filter(d=>{
+    if(c&&d.cuisine!==c)return false;
+    if(s2&&d.scenario!==s2)return false;
+    if(r&&d.risk!==r)return false;
+    if(d.score<mn)return false;
+    if(q&&!d.name.toLowerCase().includes(q)&&!d.area.toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>{
+    let av=a[sc],bv=b[sc];
+    if(typeof av==='string'){av=av.toLowerCase();bv=bv.toLowerCase()}
+    return sa?(av>bv?1:-1):(av<bv?1:-1);
+  });
+}
+function render(){
+  const data=filt();
+  const tb=document.getElementById('ds-tbody');
+  const em=document.getElementById('ds-empty');
+  document.getElementById('ds-shown').textContent=data.length;
+  if(!data.length){tb.innerHTML='';em.style.display='block';return}
+  em.style.display='none';
+  tb.innerHTML=data.map(d=>`<tr>
+    <td><span class="rk-num ${rkcls(d.rank)}">${d.rank}</span></td>
+    <td style="font-weight:800;white-space:normal;max-width:170px;color:var(--purple-d)">${d.name}</td>
+    <td><span class="ds-dtag">${d.cuisine}</span></td>
+    <td style="color:var(--text-m)">${d.area}</td>
+    <td><span class="ds-dtag">${d.scenario}</span></td>
+    <td><span class="ds-dtag ${rkcls2(d.risk)}">${d.risk}</span></td>
+    <td><span class="ds-sp ${scls(d.score)}">${d.score}</span></td>
+    <td style="font-size:10px;color:var(--text-m);font-weight:700">${d.verdict}</td>
+  </tr>`).join('');
+  document.querySelectorAll('.ds-table th[data-col]').forEach(th=>{
+    th.classList.remove('sorted');
+    const ic=th.querySelector('.sort-icon');if(ic)ic.textContent='↕';
+  });
+  const ath=document.querySelector(`.ds-table th[data-col="${sc}"]`);
+  if(ath){ath.classList.add('sorted');const ic=ath.querySelector('.sort-icon');if(ic)ic.textContent=sa?'↑':'↓'}
+}
+document.querySelectorAll('.ds-table th[data-col]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const col=th.dataset.col;
+    if(sc===col)sa=!sa;else{sc=col;sa=col==='rank'}
+    render();
+  });
+});
+['ds-cuisine','ds-scenario','ds-risk','ds-search'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+const sl=document.getElementById('ds-score-min');
+const sv=document.getElementById('ds-sv');
+sl.addEventListener('input',()=>{sv.textContent=`≥ ${sl.value}`;render()});
+document.getElementById('ds-clear').addEventListener('click',()=>{
+  ['ds-cuisine','ds-scenario','ds-risk'].forEach(id=>document.getElementById(id).value='');
+  sl.value=0;sv.textContent='≥ 0';
+  document.getElementById('ds-search').value='';
+  sc='rank';sa=true;render();
+});
+document.getElementById('ds-csv').addEventListener('click',()=>{
+  const rows=filt();
+  const h=['Rank','Restaurant','Cuisine','Zone','Scenario','Risk','Score','Verdict'];
+  const csv=[h,...rows.map(r=>[r.rank,r.name,r.cuisine,r.area,r.scenario,r.risk,r.score,r.verdict])]
+    .map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='restaurant-dataset.csv';a.click();
+});
+render();
+</script>
+</body>
+</html>
